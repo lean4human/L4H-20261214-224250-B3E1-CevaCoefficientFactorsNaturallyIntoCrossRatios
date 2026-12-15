@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5064cebb60fbf2498665aa0f3e9969c9188249e0bf719bc548dbdc42c3968ad1",
-      "source": {
-        "revision": "4c867b5fd0993efe71d700d4fd44d0ba2d92e0e2",
-        "path": "README.md",
-        "sha256": "4eaad738430320951747eebd402230bcf7d326ce72f4f1c8f2680b5048204df2",
-        "authors": [
-          "Oleg Karpenkov",
-          "Bernd Schulze"
-        ],
-        "locator": "Problem Two dot Eleven, page eight. The framed cycle and its coefficient are defined in Definitions Two dot Three and Two dot Four on page six.",
-        "prior_credit": "Karpenkov and Schulze posed the question and proved projective invariance of the coefficient. Trureturing provides the general cross-ratio construction and its formal proof using a common linear functional."
-      },
       "reading": {
         "en": {
           "statement": "“Can the Ceva coefficient be written as a product of cross-ratios in a natural way?”\n\nThe Lean target uses the following common-functional construction as one formalization of the question. Use homogeneous lifts $P_i=(p_i,1)$ and $Q_{i,k}=(q_{i,k},1)$. Write $[x,P_i,Q_i]$ for the determinant with columns $x,P_i,Q_{i,1},\\ldots,Q_{i,n-1}$. Choose a common linear functional $h$ nonzero on every $P_i$. Its kernel defines the common auxiliary projective hyperplane $H=\\mathbb P(\\ker h)$. Each vertex has a pencil with coordinates $\\pi_i(x)=(h(x),[x,P_i,Q_i])$. Its ordered projective points are the two coordinate axes $O=[1:0]$ and $I=[0:1]$, the image $R_i$ of the predecessor under the pencil followed by the reflection $[a:b]\\mapsto[a:-b]$, and the pencil image $S_i$ of the successor. For representatives of the ordered points, use the convention\n$$\\operatorname{cr}(O,I;R,S)=\\frac{\\det(O,R)\\det(I,S)}{\\det(I,R)\\det(O,S)}.$$\n\nShow that each pencil is surjective and that the product of $\\operatorname{cr}(O,I;R_i,S_i)$ over the vertices with four distinct projective points equals the Ceva coefficient. Each omitted factor has value $1$ in the determinant formula, and an empty product equals $1$. For a fixed framed cycle, show that the last-coordinate functional is admissible and that the full product is independent of the choice of admissible auxiliary hyperplane. The local factors and the retained indices can change when that hyperplane is replaced. Under the projectivity induced by an invertible linear map $A$ on homogeneous coordinates, transport the vertex and frame lifts by $A$ and the common auxiliary hyperplane to $A(H)$ using $h'=h\\circ A^{-1}$. Show that this simultaneous transport preserves each local factor and the set of retained indices.",
@@ -36,7 +23,44 @@
           "title": "塞瓦系数的自然交比分解",
           "value": "用普通射影交比的乘积表达决定非零平衡自应力是否存在的循环系数，并覆盖定义中所有括号均非零的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The two brackets guarantee both projected neighbors avoid the axes. A collision Rᵢ=Sᵢ yields 1 and is omitted. Empty products are 1. Parallel predecessor–successor lines and coincident predecessor–successor coordinates need no additional assumption.",
+        "correspondence": {
+          "conclusion": "The coefficient equals a finite product of ordinary cross-ratios of four distinct projective points. The product is independent of the admissible auxiliary hyperplane, and simultaneous projective transport preserves the local values and retained indices.",
+          "correspondence": "Lean uses N=m+3 and n=d+1. The determinant quotient gives cᵢ=[Pᵢ₋₁,Pᵢ,Qᵢ]/[Pᵢ,Pᵢ₊₁,Qᵢ] · h(Pᵢ₊₁)/h(Pᵢ₋₁). Cyclic cancellation and reindexing yield Definition 2.4. The only projective collision under the hypotheses has determinant quotient 1.",
+          "definitions": "Definitions 2.1–2.4 and Remark 2.2 fix homogeneous brackets, the real affine framed cycle, and its oriented coefficient. The manuscript specifies an explicit geometric construction on the quotient by the joint kernel of two functionals.",
+          "hypotheses": "For every N ≥ 3 and n ≥ 2, the two Definition 2.4 brackets are nonzero on each cyclic edge. The common hyperplane avoids the cycle vertices. The last-coordinate hyperplane always qualifies.",
+          "reviewer": "site-review-JkPdUNMiiYzhX73MATW3H2Y4SDG3DXr8kxUfnL1Hx_M",
+          "scope": "The single question of Problem 2.11 is covered for the full Definition 2.4 domain. The construction interprets naturalness by an explicit pencil and reflection that commute with transport of the cycle and its common auxiliary hyperplane. The retained indices and individual values can depend on that hyperplane. Section 7 concerns a separate choice and elimination problem.",
+          "source_statement": "Karpenkov and Schulze, arXiv:2612.13977v1, Problem 2.11, p. 8. “Can the Ceva coefficient be written as a product of cross-ratios in a natural way?”"
+        },
+        "dependencies": "Target.lean imports Mathlib. The algebra uses determinant multilinearity and alternation, cyclic reindexing, and projectivization of nonzero two-vectors. The corresponding upstream theorem is CevaCrossRatio.affine_ceva_eq_prod_crossRatios at the pinned Trureturing source cited in the saved references.",
+        "domains": "Real affine framed cycles in any n ≥ 2, with any N ≥ 3 and n−1 frame points at each vertex. Cyclic indexing is a permutation and allows all repetitions consistent with the edge brackets.",
+        "evidence": {
+          "audit_sha256": "34cb49c0f64d4f3ca926b5f2cbe4df77bf410ec40eeffca79d86336dbcffa469",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19f02a170b109ef5e1898b837a7ee1c616bd8bc2832eafe7a707be249c9c87df"
+        },
+        "nonvacuity": "Projection to the last homogeneous coordinate is 1 on every vertex lift. The triangle (0,0), (2,0), (0,2), with respective single frame points (1,1), (1,2), (1,0), gives nonzero brackets and coefficient −2. Different admissible functionals give different local values and the same total.",
+        "preparer": "site-publication-4c867b5fd0993efe71d700d4fd44d0ba2d92e0e2",
+        "reviewer": "site-review-JkPdUNMiiYzhX73MATW3H2Y4SDG3DXr8kxUfnL1Hx_M",
+        "source_sha256": "4eaad738430320951747eebd402230bcf7d326ce72f4f1c8f2680b5048204df2",
+        "target_digest": "5064cebb60fbf2498665aa0f3e9969c9188249e0bf719bc548dbdc42c3968ad1"
+      },
+      "source": {
+        "authors": [
+          "Oleg Karpenkov",
+          "Bernd Schulze"
+        ],
+        "locator": "Problem Two dot Eleven, page eight. The framed cycle and its coefficient are defined in Definitions Two dot Three and Two dot Four on page six.",
+        "path": "README.md",
+        "prior_credit": "Karpenkov and Schulze posed the question and proved projective invariance of the coefficient. Trureturing provides the general cross-ratio construction and its formal proof using a common linear functional.",
+        "revision": "4c867b5fd0993efe71d700d4fd44d0ba2d92e0e2",
+        "sha256": "4eaad738430320951747eebd402230bcf7d326ce72f4f1c8f2680b5048204df2"
+      },
+      "state": "ready",
+      "target_digest": "5064cebb60fbf2498665aa0f3e9969c9188249e0bf719bc548dbdc42c3968ad1"
     }
   }
 }

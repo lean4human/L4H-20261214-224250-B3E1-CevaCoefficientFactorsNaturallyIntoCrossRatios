@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equality includes the empty product and cycles for which the affine intersections of Remark 2.10 fail.",
+      "clause": "original-question",
+      "conclusion": "For h=z the first conjunct is the required equality. Combining it with the second yields M(C)=∏ retained(h) cᵢ(h) for any admissible h.",
+      "definitions": "The defined coefficient and the filtered product of vertex factors are the objects being equated.",
+      "dependencies": "See the determinant derivation for factorization and the separate four-point and transport clauses.",
+      "hypotheses": "Only the two universal nonzero bracket conditions restrict the input cycle after the dimension and length bounds.",
+      "nonvacuity": "Every Pᵢ has last coordinate 1.",
+      "quantifiers": "For every defined Ceva coefficient, the last-coordinate functional gives a product. The second conjunct extends the same equation to every admissible h.",
+      "scope_and_credit": "The question is the authors’ Problem 2.11. Its affirmative construction is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=3 and n=2 the types have three vertices and one frame point per vertex. Adjacent coincidences or duplicates within determinants that would force zero are excluded by the bracket assumptions.",
+      "clause": "cycle-domain",
+      "conclusion": "Every source-domain array is represented by p,q, after indexing vertices from 0.",
+      "definitions": "Fin(m+3) indexes the cyclic order by finRotate, Fin(d+1) indexes affine coordinates, and Fin d indexes the ordered frame.",
+      "dependencies": "finRotate and its inverse implement exactly one cyclic shift.",
+      "hypotheses": "The input is real, with n≥2 and N≥3. Frame data are functions without global injectivity constraints.",
+      "nonvacuity": "For example, the nonzero-bracket planar triangle in the evidence instantiates m=0 and d=1.",
+      "quantifiers": "∀ m,d with 1≤d, ∀ p and q. Conversely use m=N−3 and d=n−1 for every original N,n.",
+      "scope_and_credit": "The paper allows shared frame points and point coordinates that coincide where the brackets permit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing the cycle reverses both bracket pairs and interchanges numerator and denominator for each edge. The two signs cancel and the total is inverted.",
+      "clause": "brackets-and-coefficient",
+      "conclusion": "Subtract the last column from all preceding columns and expand down the last row. This gives the paper’s affine determinant. The quotient and orientation agree literally.",
+      "definitions": "Basis.det takes the columns Pᵢ,Pᵢ₊₁ followed by the ordered Q. The numerator uses Qᵢ₊₁ and denominator uses Qᵢ.",
+      "dependencies": "Determinant column alternation and expansion along the last row.",
+      "hypotheses": "Both determinant families are required to be nonzero, as in Definition 2.4.",
+      "nonvacuity": "The triangle brackets listed separately are (4,2,2) and (2,−2,2).",
+      "quantifiers": "Both bracket nonvanishings apply at every cyclic index. The same index runs over each factor of the product.",
+      "scope_and_credit": "The bracket and coefficient are the authors’ Definitions 2.1 and 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even if the affine coordinates of the two neighbors agree, both ordered projective points are defined.",
+      "clause": "pencil-and-projections",
+      "conclusion": "Pencil evaluation and reflection give exactly r=(h(Pᵢ₋₁),−Fᵢ(Pᵢ₋₁)) and s=(h(Pᵢ₊₁),Fᵢ(Pᵢ₊₁)). On the quotient by ker h∩ker Fᵢ, reflection is the harmonic involution fixing the two axis points.",
+      "definitions": "The first-slot determinant is Fᵢ. h.prod Fᵢ is the pair (h,Fᵢ). O and I are axis points, and predecessor negates its pencil’s second coordinate.",
+      "dependencies": "The determinant’s linear map is made by varying slot 0 of the column tuple.",
+      "hypotheses": "The frame data are unchanged. Both neighboring F-values are nonzero by the edge conditions and alternation.",
+      "nonvacuity": "h(Pᵢ)≠0 and Fᵢ(Pᵢ₊₁)≠0 ensure two independent directions for the pencil.",
+      "quantifiers": "For any common admissible h, the same h is used for each vertex. The previous and next indices are defined everywhere.",
+      "scope_and_credit": "The manuscript’s auxiliary construction uses Remark 2.2 and gives a precise affirmative reading of Problem 2.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This works for x or y equal to zero and at the minimal dimension.",
+      "clause": "pencil-surjectivity",
+      "conclusion": "Put β=y/Fᵢ(Pᵢ₊₁) and α=(x−βh(Pᵢ₊₁))/h(Pᵢ). Then πᵢ(αPᵢ+βPᵢ₊₁)=(x,y).",
+      "definitions": "The Lean map is the linear pencil from the homogeneous coordinate space to ℝ².",
+      "dependencies": "Linearity in the determinant’s first column.",
+      "hypotheses": "Fᵢ(Pᵢ)=0 by a repeated column, h(Pᵢ)≠0 by admissibility, and Fᵢ(Pᵢ₊₁)=−[Pᵢ,Pᵢ₊₁,Qᵢ]≠0.",
+      "nonvacuity": "Both divisions have nonzero denominators under the stated assumptions.",
+      "quantifiers": "For every vertex i and admissible h, for each (x,y)∈ℝ² there is a preimage.",
+      "scope_and_credit": "This proves the manuscript’s rank-two geometry for the auxiliary construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant formula is defined even at Rᵢ=Sᵢ. The ordinary four-distinct-point product uses only the retained terms.",
+      "clause": "ordinary-cross-ratio",
+      "conclusion": "The cross-ratio is r₂s₁/(r₁s₂) and is unchanged by independent nonzero rescalings of the four representatives. The denominator is nonzero.",
+      "definitions": "For each det2 the input vectors are the two columns. The selected real representative of each projective point appears once in the numerator and once in the denominator.",
+      "dependencies": "Two-by-two determinants and cancellation of homogeneous scales.",
+      "hypotheses": "r₁,s₁ are nonzero by admissibility, and r₂,s₂ are nonzero by the two bracket conditions.",
+      "nonvacuity": "In the listed triangle the middle factor is −2 and comes from four distinct points.",
+      "quantifiers": "For every retained i, the formula is evaluated in the order O,I,Rᵢ,Sᵢ.",
+      "scope_and_credit": "The exact order and sign convention are those of the manuscript and pinned upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All factors can equal 1, for example with the three frame lines along the medians of the listed triangle.",
+      "clause": "four-distinct-and-omissions",
+      "conclusion": "The sixth determinant is zero exactly when Rᵢ=Sᵢ. Since r₁s₂≠0, cᵢ=1 iff r₂s₁=r₁s₂ iff det2(r,s)=0. Removing every such factor preserves the product.",
+      "definitions": "retained is the six-minor filter in Lean lines 47–55. Projectivization.mk and its representative formula supply the four projective points.",
+      "dependencies": "Two nonzero vectors in ℝ² span the same line iff their determinant is zero. Finset multiplication has empty product 1.",
+      "hypotheses": "The axes are distinct and both coordinates of r and s are nonzero, so five of the six minors are automatically nonzero.",
+      "nonvacuity": "Both retained and omitted cases occur in the triangle with q₂=(1,2) and h=Z.",
+      "quantifiers": "Each cyclic index is tested. Lean produces nonzero representative witnesses and characterizes membership separately.",
+      "scope_and_credit": "The regular projective factors and exact omission rule supplement the original question without adding restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the hyperplane can change individual factors and the retained set. Multiplying h by a common nonzero scalar leaves them unchanged.",
+      "clause": "factorization-and-choice",
+      "conclusion": "cᵢ equals the local bracket ratio times h(Pᵢ₊₁)/h(Pᵢ₋₁). Those h-values cancel because both shifts permute the index set. The surviving numerator brackets reindex to those in Definition 2.4, and unit terms may be removed.",
+      "definitions": "The last coordinate functional represents the plane at infinity of the given affine chart. A nonzero scalar multiple of h represents the same hyperplane.",
+      "dependencies": "First-column reflection, bracket alternation, and cyclic reindexing.",
+      "hypotheses": "The additional h condition restricts an auxiliary choice available for every input, since hInfinity(Pᵢ)=1.",
+      "nonvacuity": "The two choices Z and Z+X produce (1,−2,1) and (3,−2,1/3) in the stated triangle, with equal product −2.",
+      "quantifiers": "For the fixed arbitrary cycle and every h with ∀ i, h(Pᵢ)≠0. Comparing each with hInfinity also compares any two such h.",
+      "scope_and_credit": "This gives the common-functional answer with its exact independence claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No affine renormalization of transported lifts is needed. If renormalized, those nonzero scalar changes cancel in each cross-ratio.",
+      "clause": "projective-transport",
+      "conclusion": "The quotient coordinates transform by diag(1,det A), fixing both axes projectively and commuting with the reflection. This invertible diagonal map preserves each cross-ratio and each nonzero-minor test.",
+      "definitions": "The transported lifts are A∘P and A∘Q at each frame. The transported covector is h∘A⁻¹.",
+      "dependencies": "Determinant multiplicativity and representative independence of cross-ratios.",
+      "hypotheses": "det A≠0 and h′(APᵢ)=h(Pᵢ); each bracket scales by det A so both input bracket nonvanishings persist.",
+      "nonvacuity": "The transport assertion applies even when some transported lifts lie outside the original affine chart.",
+      "quantifiers": "For every allowable initial h, every homogeneous linear equivalence A, and each vertex i.",
+      "scope_and_credit": "The paper proved total projective invariance. The manuscript states factor and index preservation under transport of the auxiliary data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19f02a170b109ef5e1898b837a7ee1c616bd8bc2832eafe7a707be249c9c87df",
+  "repository": "lean4human/L4H-20261214-224250-B3E1-CevaCoefficientFactorsNaturallyIntoCrossRatios",
+  "reviewer_operation": "site-review-JkPdUNMiiYzhX73MATW3H2Y4SDG3DXr8kxUfnL1Hx_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 2.11 is a single question. Definition 2.4 supplies its entire domain, and the construction gives the factorization on every member of that domain. It expresses each retained factor as an ordinary projective cross-ratio and gives a geometric transport law that preserves the factors and filter. The original gives no additional criterion of naturalness. Corollary 2.8 concerns the total coefficient, Remark 2.10 gives affine ratios when certain intersections exist, and Remark 6.4 gives a particular cross-ratio in the ten-vertex example. Problem 7.1 and the pure-condition questions concern a separate system.",
+  "source_digest": "4eaad738430320951747eebd402230bcf7d326ce72f4f1c8f2680b5048204df2",
+  "target_id": "proposition"
+}
